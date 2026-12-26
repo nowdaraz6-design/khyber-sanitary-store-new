@@ -16,7 +16,7 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Install Android SDK packages
+      - name: Install Android SDK
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-35" "build-tools;35.0.0" "platform-tools"
@@ -26,8 +26,8 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Extract Android project
-        run: unzip -q Khyber_Sanitary_Store_New_Android_Project.zip -d extracted
+      - name: Extract new project
+        run: unzip -q Khyber_Sanitary_Store_Admin_Login_Project.zip -d extracted
 
       - name: Build APK
         run: gradle -p extracted/KhyberSanitaryStore assembleDebug
@@ -35,5 +35,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Khyber-Sanitary-Store-APK
+          name: Khyber-Sanitary-Store-Admin-APK
           path: extracted/KhyberSanitaryStore/app/build/outputs/apk/debug/app-debug.apk
