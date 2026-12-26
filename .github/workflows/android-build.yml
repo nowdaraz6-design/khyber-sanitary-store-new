@@ -27,7 +27,7 @@ jobs:
           gradle-version: "8.9"
 
       - name: Extract new project
-        run: unzip -q Khyber_Sanitary_Store_Admin_Login_Project.zip -d extracted
+        run: unzip -q Khyber_Sanitary_Store_Admin_Login_Project_v2 -d extracted
 
       - name: Build APK
         run: gradle -p extracted/KhyberSanitaryStore assembleDebug
