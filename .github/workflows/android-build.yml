@@ -26,8 +26,8 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Extract new project
-        run: unzip -q Khyber_Sanitary_Store_Admin_Login_Project_v2 -d extracted
+      - name: Extract Android project
+        run: unzip -q Khyber_Sanitary_Store_Premium_Login_Photo_v4.zip -d extracted
 
       - name: Build APK
         run: gradle -p extracted/KhyberSanitaryStore assembleDebug
@@ -35,5 +35,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Khyber-Sanitary-Store-Admin-APK
+          name: Khyber-Sanitary-Store-Premium-APK
           path: extracted/KhyberSanitaryStore/app/build/outputs/apk/debug/app-debug.apk
